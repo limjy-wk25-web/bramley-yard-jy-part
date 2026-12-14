@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bramley Yard | Reservation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,600;0,700;1,400;1,600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap">
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand fst-italic" href="index.html">Bramley Yard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">Menu</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="menu-coffee.html">Coffee &amp; Drinks</a></li>
+                            <li><a class="dropdown-item" href="menu-pastries.html">Pastries &amp; Mains</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page"
+                            href="reservation.html">Reservation</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+        <div class="row">
+            <div class="col-12 col-lg-8 offset-lg-2">
+
+                <section id="view-create">
+                    <div class="position-relative mb-4 rounded-3 overflow-hidden" style="background-color: #E8DEC9;">
+                        <img src="images/sunlit-bramley-reservation.jpg" class="img-fluid w-100 d-none d-sm-block"
+                            style="height: 220px; object-fit: cover; opacity: 0.72;"
+                            alt="Sunlit Bramley Yard Café table setting for reservation">
+                        <div class="p-4 p-sm-5 position-sm-absolute top-0 start-0 fade-up">
+                            <h1 class="display-5 fw-bold fst-italic mb-1" style="color: #24150E;">Schedule a call</h1>
+                            <p class="mb-0 fw-semibold small" style="color: #24150E;">A basic contact form with some
+                                common field types. All fields should be mandatory.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 p-md-5 rounded-4"
+                        style="background-color: rgba(255, 255, 255, 0.35); border: 1px solid #DFD3C3;">
+                        <form id="reservation-form" novalidate>
+                            <div class="mb-3">
+                                <label for="res-name" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    name</label>
+                                <input type="text" class="form-control border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-name"
+                                    placeholder="e.g. Jia Ying" required minlength="2">
+                                <div class="invalid-feedback">Please type your name.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-interest" class="form-label small fw-bold" style="color: #8C6A4A;">What
+                                    are you interested in?</label>
+                                <select class="form-select border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-interest" required>
+                                    <option value="">Please select ...</option>
+                                    <option>Table Reservation</option>
+                                    <option>Private Event / Catering</option>
+                                    <option>Menu &amp; Dietary Inquiry</option>
+                                    <option>Prototyping</option>
+                                    <option>Feedback &amp; General</option>
+                                </select>
+                                <div class="invalid-feedback">Please select what you are interested in.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-message" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    message</label>
+                                <textarea class="form-control border-0"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-message" rows="3"
+                                    placeholder="Write your message..." required minlength="5"></textarea>
+                                <div class="invalid-feedback">Please write at least 5 characters.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-email" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    email</label>
+                                <input type="email" class="form-control border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-email"
+                                    placeholder="name@example.com" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="res-phone" class="form-label small fw-bold" style="color: #8C6A4A;">Your
+                                    phone number</label>
+                                <input type="tel" class="form-control border-0 py-2"
+                                    style="background-color: rgba(226, 215, 200, 0.55);" id="res-phone"
+                                    placeholder="012-3456789" pattern="01[0-9]-?[0-9]{7,8}" required>
+                                <div class="invalid-feedback">Please enter a valid mobile number (e.g. 012-3456789).
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold" style="color: #8C6A4A;">Preferred time for
+                                    call</label>
+                                <div class="row g-2">
+                                    <div class="col-12 col-sm-6">
+                                        <input type="date" class="form-control py-2"
+                                            style="background-color: transparent; border-color: #D5C7B6;" id="res-date"
+                                            required>
+                                        <div class="invalid-feedback">Please choose a date.</div>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <input type="time" class="form-control py-2"
+                                            style="background-color: transparent; border-color: #D5C7B6;" id="res-time"
+                                            required>
+                                        <div class="invalid-feedback">Please choose a time.</div>
+                                    </div>
+                                </div>
+                                <small class="text-body-secondary d-block mt-1">We'll try and match your chosen time,
+                                    but will get in touch if we need to reschedule.</small>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <button type="submit" class="btn btn-primary px-4" data-bs-toggle="tooltip"
+                                    data-bs-title="Submit your call request">Submit</button>
+                                <button type="button" class="btn btn-outline-primary px-3" id="btn-to-results">View
+                                    results</button>
+                            </div>
+                        </form>
+
+                        <div id="res-thanks"
+                            class="alert d-none mt-4 text-white justify-content-between align-items-center"
+                            style="background-color: #8C6A4A;" role="alert">
+                            <span><strong>Thank you!</strong> Your request has been submitted.</span>
+                            <button type="button" class="btn-close btn-close-white" aria-label="Close"
+                                onclick="document.getElementById('res-thanks').classList.add('d-none')"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-results" class="d-none">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h2 class="display-5 fw-bold fst-italic mb-2">List of results</h2>
+                            <p class="small text-body-secondary mb-0">Results could take many forms, from lists to card
+                                or tile menus to tables, and could depict values in a range of formats (text, image,
+                                icon, colours etc).</p>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary ms-3 text-nowrap"
+                            id="btn-back-form">&larr; Back to form</button>
+                    </div>
+
+                    <div id="results-container" class="d-flex flex-column gap-2 mb-3"></div>
+                    <p class="small fw-semibold" style="color: #8C6A4A;" id="results-total">Total 10 / Load more...</p>
+                </section>
+
+                <section id="view-detail" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="display-5 fw-bold fst-italic mb-0" id="detail-received">Received: 3 August, 10:07am
+                        </h2>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-back-list">&larr; Back to
+                            list</button>
+                    </div>
+
+                    <div class="p-4 p-md-5 rounded-4"
+                        style="background-color: rgba(255, 255, 255, 0.35); border: 1px solid #DFD3C3;">
+                        <input type="hidden" id="detail-index">
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Preferred time for
+                                call</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="date" class="form-control py-2"
+                                        style="background-color: transparent; border-color: #D5C7B6;" id="detail-date"
+                                        disabled>
+                                </div>
+                                <div class="col-6">
+                                    <input type="time" class="form-control py-2"
+                                        style="background-color: transparent; border-color: #D5C7B6;" id="detail-time"
+                                        disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your name</label>
+                            <input type="text" class="form-control border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-name" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">What are you interested
+                                in?</label>
+                            <select class="form-select border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-interest" disabled>
+                                <option>Table Reservation</option>
+                                <option>Private Event / Catering</option>
+                                <option>Menu &amp; Dietary Inquiry</option>
+                                <option>Prototyping</option>
+                                <option>Feedback &amp; General</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your message</label>
+                            <textarea class="form-control border-0" style="background-color: rgba(226, 215, 200, 0.45);"
+                                id="detail-message" rows="2" disabled></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your email</label>
+                            <input type="email" class="form-control border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-email" disabled>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold" style="color: #8C6A4A;">Your phone number</label>
+                            <input type="tel" class="form-control border-0 py-2"
+                                style="background-color: rgba(226, 215, 200, 0.45);" id="detail-phone" disabled>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary px-3" id="btn-edit-mode">Edit
+                                    submission</button>
+                                <button type="button" class="btn btn-outline-primary px-4 d-none"
+                                    id="btn-save-mode">Close</button>
+                            </div>
+                            <button type="button" class="btn btn-link text-decoration-none fw-semibold"
+                                style="color: #8C6A4A;" id="btn-delete-link" data-bs-toggle="modal"
+                                data-bs-target="#deleteConfirmModal">Delete?</button>
+                        </div>
+
+                        <div id="edit-saved-toast" class="alert d-none mt-3 text-white"
+                            style="background-color: #8C6A4A;" role="alert">
+                            Changes saved!
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content p-3 text-center border-0 shadow"
+                style="background-color: var(--brand-card); border-radius: 12px;">
+                <div class="modal-body">
+                    <p class="fw-bold mb-3" style="color: #24150E;">Are you sure? Deleting an entry cannot be undone.
+                    </p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-sm btn-light px-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-sm btn-primary px-3" id="btn-confirm-delete">Delete
+                            anyway!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-5 mt-auto">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-12 col-lg-3">
+                    <a class="navbar-brand fst-italic fs-3 text-white text-decoration-none" href="index.html">Bramley
+                        Yard</a>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3 border-start border-secondary ps-lg-4">
+                    <h3 class="h6 text-white fw-bold mb-3">Contact Us</h3>
+                    <p class="small opacity-75 mb-2"><i class="bi bi-geo-alt me-2"></i>No. 8, Jalan Kerinchi, Bangsar,
+                        59200 Kuala Lumpur</p>
+                    <p class="small opacity-75 mb-2"><i class="bi bi-telephone me-2"></i>+60 1-234 5678</p>
+                    <p class="small opacity-75 mb-0"><i class="bi bi-envelope me-2"></i>bramleyyard@gmail.com</p>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3 border-start border-secondary ps-lg-4">
+                    <h3 class="h6 text-white fw-bold mb-3">Opening Hours</h3>
+                    <p class="small opacity-75 mb-2">Mon - Fri: 8:00 AM - 10:00 PM</p>
+                    <p class="small opacity-75 mb-0">Sat - Sun: 9:00 AM - 11:00 PM</p>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3 border-start border-secondary ps-lg-4">
+                    <h3 class="h6 text-white fw-bold mb-3">Follow Us</h3>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#" class="text-white" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="text-white" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+            new bootstrap.Tooltip(el);
+        });
+
+        const resForm = document.getElementById("reservation-form");
+        const viewCreate = document.getElementById("view-create");
+        const viewResults = document.getElementById("view-results");
+        const viewDetail = document.getElementById("view-detail");
+
+        if (!resForm || !viewCreate || !viewResults || !viewDetail) return;
+
+        const defaultRecords = [
+            {
+                name: "Jia Ying",
+                interest: "Prototyping",
+                message: "Good Good",
+                email: "jiaying@roti.canai",
+                phone: "012-3456789",
+                date: "2026-08-04",
+                time: "17:00",
+                received: "1 August, 10:07am"
+            },
+            {
+                name: "Sarah Lim",
+                interest: "Table Reservation",
+                message: "Window seat for 4 guests please.",
+                email: "sarah.lim@gmail.com",
+                phone: "012-8899234",
+                date: "2026-08-05",
+                time: "14:30",
+                received: "5 August, 11:20am"
+            },
+            {
+                name: "Daniel Tan",
+                interest: "Private Event / Catering",
+                message: "Enquiring about weekend brunch booking.",
+                email: "daniel.tan@yahoo.com",
+                phone: "016-5544321",
+                date: "2026-08-06",
+                time: "10:00",
+                received: "5 August, 01:45pm"
+            },
+            {
+                name: "Jason Wong",
+                interest: "Menu & Dietary Inquiry",
+                message: "Do you have dairy-free oat milk options?",
+                email: "jason.w@gmail.com",
+                phone: "017-2233445",
+                date: "2026-08-07",
+                time: "16:15",
+                received: "8 August, 03:10pm"
+            },
+            {
+                name: "Roicy Chen",
+                interest: "Table Reservation",
+                message: "Birthday afternoon tea celebration.",
+                email: "roicy.chen@gmail.com",
+                phone: "011-23456789",
+                date: "2026-08-08",
+                time: "15:00",
+                received: "25 August, 04:50pm"
+            }
+        ];
+
+        let reservations = JSON.parse(localStorage.getItem("bramley_reservations_v2")) || defaultRecords;
+
+        function saveToStorage() {
+            localStorage.setItem("bramley_reservations_v2", JSON.stringify(reservations));
+        }
+
+        function showSection(sectionToShow) {
+            viewCreate.classList.add("d-none");
+            viewResults.classList.add("d-none");
+            viewDetail.classList.add("d-none");
+            sectionToShow.classList.remove("d-none");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderResultsList() {
+            const container = document.getElementById("results-container");
+            const totalText = document.getElementById("results-total");
+            container.innerHTML = "";
+
+            if (reservations.length === 0) {
+                container.innerHTML = `
+                        <div class="p-4 rounded-3 text-center" style="background-color: rgba(255, 255, 255, 0.35); border: 1px solid #DFD3C3;">
+                            <p class="mb-0 text-body-secondary">No results found. Why not add something?</p>
+                        </div>
+                    `;
+                totalText.textContent = "Total 0";
+                return;
+            }
+
+            reservations.forEach(function (item, index) {
+                const rowBtn = document.createElement("button");
+                rowBtn.type = "button";
+                rowBtn.className = "btn text-start rounded-3 p-3 d-flex justify-content-between align-items-center w-100";
+                rowBtn.style.backgroundColor = "rgba(255, 255, 255, 0.35)";
+                rowBtn.style.border = "1px solid #DFD3C3";
+                rowBtn.innerHTML = `
+                        <span class="fw-bold" style="color: #24150E;">${escapeHTML(item.name)}</span>
+                        <span class="small" style="color: #8C6A4A;">${escapeHTML(item.received)} &nbsp;&rsaquo;</span>
+                    `;
+                rowBtn.addEventListener("click", function () {
+                    openDetailView(index);
+                });
+                container.appendChild(rowBtn);
+            });
+
+            totalText.textContent = "Total " + reservations.length + " / Load more...";
+        }
+
+        function openDetailView(index) {
+            const item = reservations[index];
+            if (!item) return;
+
+            document.getElementById("detail-index").value = index;
+            document.getElementById("detail-received").textContent = "Received: " + item.received;
+            document.getElementById("detail-date").value = item.date;
+            document.getElementById("detail-time").value = item.time;
+            document.getElementById("detail-name").value = item.name;
+            document.getElementById("detail-interest").value = item.interest;
+            document.getElementById("detail-message").value = item.message;
+            document.getElementById("detail-email").value = item.email;
+            document.getElementById("detail-phone").value = item.phone;
+
+            setDetailEditMode(false);
+            document.getElementById("edit-saved-toast").classList.add("d-none");
+            showSection(viewDetail);
+        }
+
+        function setDetailEditMode(isEditing) {
+            const fieldIds = ["detail-date", "detail-time", "detail-name", "detail-interest", "detail-message", "detail-email", "detail-phone"];
+            fieldIds.forEach(function (id) {
+                const el = document.getElementById(id);
+                el.disabled = !isEditing;
+                if (id !== "detail-date" && id !== "detail-time") {
+                    el.style.backgroundColor = isEditing ? "rgba(226, 215, 200, 0.75)" : "rgba(226, 215, 200, 0.45)";
+                }
+            });
+
+            const btnEdit = document.getElementById("btn-edit-mode");
+            const btnSave = document.getElementById("btn-save-mode");
+            const btnDelete = document.getElementById("btn-delete-link");
+
+            if (isEditing) {
+                btnEdit.classList.add("d-none");
+                btnDelete.classList.add("d-none");
+                btnSave.classList.remove("d-none");
+            } else {
+                btnEdit.classList.remove("d-none");
+                btnDelete.classList.remove("d-none");
+                btnSave.classList.add("d-none");
+            }
+        }
+
+        function getFormattedTimestamp() {
+            const now = new Date();
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const day = now.getDate();
+            const month = months[now.getMonth()];
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            const ampm = hours >= 12 ? "pm" : "am";
+            hours = hours % 12 || 12;
+            return `${day} ${month}, ${hours}:${minutes}${ampm}`;
+        }
+
+        resForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (!resForm.checkValidity()) {
+                event.stopPropagation();
+                resForm.classList.add("was-validated");
+                return;
+            }
+
+            const newEntry = {
+                name: document.getElementById("res-name").value.trim(),
+                interest: document.getElementById("res-interest").value,
+                message: document.getElementById("res-message").value.trim(),
+                email: document.getElementById("res-email").value.trim(),
+                phone: document.getElementById("res-phone").value.trim(),
+                date: document.getElementById("res-date").value,
+                time: document.getElementById("res-time").value,
+                received: getFormattedTimestamp()
+            };
+
+            reservations.unshift(newEntry);
+            saveToStorage();
+
+            const resThanks = document.getElementById("res-thanks");
+            resThanks.classList.remove("d-none");
+            resThanks.classList.add("d-flex");
+
+            // sumbit过后出纸屑 老师教的extra
+            if (typeof confetti === "function") {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.7 },
+                    colors: ["#A8845B", "#24150E", "#DCCBB3"],
+                    disableForReducedMotion: true
+                });
+            }
+
+            resForm.reset();
+            resForm.classList.remove("was-validated");
+        });
+
+        document.getElementById("btn-to-results").addEventListener("click", function () {
+            renderResultsList();
+            showSection(viewResults);
+        });
+
+        document.getElementById("btn-back-form").addEventListener("click", function () {
+            showSection(viewCreate);
+        });
+
+        document.getElementById("btn-back-list").addEventListener("click", function () {
+            renderResultsList();
+            showSection(viewResults);
+        });
+
+        document.getElementById("btn-edit-mode").addEventListener("click", function () {
+            setDetailEditMode(true);
+            document.getElementById("edit-saved-toast").classList.add("d-none");
+        });
+
+        document.getElementById("btn-save-mode").addEventListener("click", function () {
+            const idx = parseInt(document.getElementById("detail-index").value);
+            if (reservations[idx]) {
+                reservations[idx].date = document.getElementById("detail-date").value;
+                reservations[idx].time = document.getElementById("detail-time").value;
+                reservations[idx].name = document.getElementById("detail-name").value.trim();
+                reservations[idx].interest = document.getElementById("detail-interest").value;
+                reservations[idx].message = document.getElementById("detail-message").value.trim();
+                reservations[idx].email = document.getElementById("detail-email").value.trim();
+                reservations[idx].phone = document.getElementById("detail-phone").value.trim();
+                saveToStorage();
+            }
+            setDetailEditMode(false);
+            document.getElementById("edit-saved-toast").classList.remove("d-none");
+        });
+
+        document.getElementById("btn-confirm-delete").addEventListener("click", function () {
+            const idx = parseInt(document.getElementById("detail-index").value);
+            reservations.splice(idx, 1);
+            saveToStorage();
+
+            const modalEl = document.getElementById("deleteConfirmModal");
+            const modalInstance = bootstrap.Modal.getInstance(modalEl);
+            if (modalInstance) {
+                modalInstance.hide();
+            }
+            renderResultsList();
+            showSection(viewResults);
+        });
+    });
+</script>
+</body>
+
+</html>s
